@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentis pour ma sœur 💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-purple-300 via-pink-300 to-red-400 flex items-center justify-center min-h-screen">
+
+  <!-- Musique -->
+  <audio id="music" loop>
+    <source src="music1.mp3" type="audio/mpeg">
+    Votre navigateur ne supporte pas l'élément audio.
+  </audio>
+
+  <!-- Carte principale -->
+  <div class="relative bg-white/20 backdrop-blur-xl border border-white/30 shadow-2xl rounded-3xl p-12 text-center max-w-lg text-purple-900">
+    
+    <h1 class="text-5xl font-extrabold mb-6 animate-pulse">💖 Valentis 💖</h1>
+    
+    <p class="text-2xl font-semibold mb-4">
+      Pour ma chère sœur ❤️
+    </p>
+
+    <p class="mb-8 text-lg">
+      Aujourd’hui, j’ai créé ce site spécialement pour toi. Chaque couleur, chaque animation est pensée avec mon cœur.  
+      J’espère que cela te fera sourire et sentir tout l’amour que je te porte. 🥰
+    </p>
+
+    <button onclick="showLetter()" 
+      class="bg-purple-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-110 hover:bg-pink-500">
+      Clique pour lire ma lettre 💌
+    </button>
+
+    <p id="letter" class="mt-6 text-xl hidden">
+      Ma chère sœur, je te souhaite bonheur, joie et succès dans chaque instant de ta vie. Que l’amour et la lumière t’accompagnent toujours. Je t’aime infiniment 💕
+    </p>
+
+  </div>
+
+  <script>
+    const music = document.getElementById("music");
+
+    function showLetter() {
+      document.getElementById("letter").classList.remove("hidden");
+      music.volume = 0.5;
+      music.play().catch(() => console.log("Musique bloquée par le navigateur"));
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💜";
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
